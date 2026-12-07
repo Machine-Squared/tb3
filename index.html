@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interactive 3D Horse — Three.js</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; font-family: system-ui, sans-serif; }
+  canvas { display: block; }
+  #hud {
+    position: fixed; top: 14px; left: 14px; color: #f2ede4; pointer-events: none;
+    background: rgba(10, 14, 18, 0.55); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.55;
+    backdrop-filter: blur(6px); user-select: none;
+  }
+  #hud b { color: #ffd9a0; }
+  #status {
+    position: fixed; bottom: 14px; left: 14px; color: #eae4d8; pointer-events: none;
+    background: rgba(10, 14, 18, 0.55); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px; padding: 8px 14px; font-size: 13px; backdrop-filter: blur(6px);
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud">
+  <b>W / ↑</b> walk · hold <b>Shift</b> to gallop<br>
+  <b>A D / ← →</b> turn · <b>S / ↓</b> back up<br>
+  <b>Click the horse</b> → it nuzzles you<br>
+  <b>Click the ground</b> → it walks there<br>
+  <b>C</b> cinematic camera · <b>drag</b> orbit · <b>scroll</b> zoom
+</div>
+<div id="status">gait: idle · 0.0 km/h</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
